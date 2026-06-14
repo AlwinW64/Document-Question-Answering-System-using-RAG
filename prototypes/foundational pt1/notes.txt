@@ -1,0 +1,7 @@
+Hadoop is an open-source framework for distributed storage and processing of large datasets.
+
+Hive is a data warehouse system built on top of Hadoop.
+
+HBase is a NoSQL database that runs on Hadoop.
+
+MapReduce is a programming model for processing large datasets.
