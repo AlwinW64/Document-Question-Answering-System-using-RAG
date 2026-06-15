@@ -1,35 +1,25 @@
 
 from sentence_transformers import SentenceTransformer
-import faiss
-import numpy as np
+
+from ingest import ingest
 from retrieve import retrieve
+from embedding import build_index
 from generate import generate
 from prompt_builder import build_prompt
 
-from text_extract import text, make_chunks
+
 
 model = SentenceTransformer("all-MiniLM-L6-v2")
 
-chunks = make_chunks(text)
+data = "prototypes/full_working_prototype1/data/sample_pdf.pdf"
 
-# Create embeddings
-chunk_embeddings = model.encode(chunks)
+chunks = ingest(data, "sentence")
 
-chunk_embeddings = np.array(
-    chunk_embeddings,
-    dtype=np.float32
-)
-
-# Build index
-dimension = chunk_embeddings.shape[1]
-
-index = faiss.IndexFlatL2(dimension)
-
-index.add(chunk_embeddings)
-
+index = build_index(chunks, model)
 
 
 question = input("Ask a question: ")
+#question = "Which Hadoop component supports SQL-like queries?"
 
 retrieved_chunks = retrieve(
     question,
@@ -44,6 +34,14 @@ prompt = build_prompt(
     context,
     question
 )
+
+
+print("\nRetrieved Chunks:\n")
+
+for chunk in retrieved_chunks:
+    print(chunk)
+    print("-" * 50)
+
 
 answer = generate(prompt)
 
