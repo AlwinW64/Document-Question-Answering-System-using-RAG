@@ -2,7 +2,7 @@
 
 import numpy as np
 
-def retrieve(question, model, index, chunks, k=3):
+def retrieve(question, model, index, chunks, k=5):
     query_embedding = model.encode([question])
 
     query_embedding = np.array(

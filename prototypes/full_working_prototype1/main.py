@@ -13,7 +13,9 @@ model = SentenceTransformer("all-MiniLM-L6-v2")
 
 data = "prototypes/full_working_prototype1/data/sample_pdf.pdf"
 
-chunks = ingest(data, "sentence")
+titanic = "prototypes/full_working_prototype1/data/titanic.pdf"
+
+chunks = ingest(titanic, "fixed", 500, 75)
 
 index = build_index(chunks, model)
 
